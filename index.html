@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Particle Sphere — Gesture Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <video id="webcam" autoplay playsinline muted></video>
+  <div id="scrim"></div>
+  <canvas id="scene"></canvas>
+
+  <div class="ui-layer">
+    <div class="title-block">
+      <p class="eyebrow">Gesture Instrument</p>
+      <h1 class="title">Particle <i>Sphere</i></h1>
+    </div>
+
+    <button id="bgToggle" class="btn" type="button" aria-pressed="false">
+      <span class="dot"></span>
+      <span>Camera Background</span>
+    </button>
+
+    <div id="status" class="status">— · —</div>
+    <div id="hint" class="hint">one hand steers &amp; spins · pinch and hold to charge · two hands resize</div>
+  </div>
+
+  <div id="chargeRing" class="charge-ring">
+    <svg viewBox="0 0 88 88" aria-hidden="true">
+      <circle class="core" cx="44" cy="44" r="3"></circle>
+    </svg>
+  </div>
+
+  <div id="startOverlay">
+    <div class="start-card">
+      <p class="eyebrow">Camera Required</p>
+      <h2>Enable your camera</h2>
+      <p>Hand tracking runs locally in your browser — nothing is recorded or sent anywhere. This works best served from a local server rather than opened directly as a file.</p>
+      <button id="startBtn" class="start-btn" type="button">Start Tracking</button>
+      <p id="errorMsg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
